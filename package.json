@@ -1,0 +1,22 @@
+{
+  "name": "serverest-qa-automation",
+  "version": "1.0.0",
+  "description": "Automated E2E + API test suite for ServeRest (QA 5X Technical Challenge) using Playwright",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test tests/e2e",
+    "test:api": "playwright test tests/api",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "dashboard": "node -e \"import('open').then(m=>m.default('reports/dashboard/index.html')).catch(()=>console.log('Open reports/dashboard/index.html in your browser'))\""
+  },
+  "keywords": ["playwright", "qa", "e2e", "api-testing", "serverest"],
+  "author": "Gabriel Rezende",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@faker-js/faker": "^9.0.0"
+  }
+}
