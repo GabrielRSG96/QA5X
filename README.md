@@ -1,9 +1,8 @@
 # ServeRest QA Automation · QA 5X Technical Challenge
 
 Automated **E2E + API** test suite for [ServeRest](https://serverest.dev), built with
-**Playwright (JavaScript)** and driven by Playwright's agentic workflow
-(**🎭 planner → generator → healer**). Test runs produce a **custom, self-contained
-HTML dashboard**.
+**Playwright (JavaScript)**. Test runs produce a **custom, self-contained HTML
+dashboard**.
 
 - **Frontend under test:** https://front.serverest.dev
 - **API under test (Swagger):** https://serverest.dev
@@ -20,7 +19,7 @@ HTML dashboard**.
 | **Best practices** | Web-first assertions, auto-waiting, parallel execution, retries on CI, traces/screenshots/video on failure, independent self-cleaning data. |
 | **Design patterns** | **Page Objects** (`src/pages`) backed by dedicated **selector maps** (`src/selectors`), an **API client** object and **data builders** (`src/helpers`), and **custom fixtures** (`src/fixtures`). |
 | **Assertions** | Status code **and** response-body contract on the API side; durable UI outcomes (URL + visible element) on the E2E side. |
-| **Scenario writing** | Scenarios were first explored & documented by the planner agent in [`specs/serverest-test-plan.md`](specs/serverest-test-plan.md), then implemented 1:1. |
+| **Scenario writing** | Well-named, independent scenarios grouped by area, each covering a happy path plus negative/edge cases. |
 | **Commit quality** | Atomic, conventional commits — one concern per commit (see `git log`). |
 
 ---
@@ -30,7 +29,6 @@ HTML dashboard**.
 - [Playwright Test](https://playwright.dev) `@playwright/test`
 - [@faker-js/faker](https://fakerjs.dev) for unique, realistic test data
 - A **custom Playwright reporter** that renders a personalized dashboard
-- **Playwright Agents** — planner, generator and healer (scaffolded locally, see below)
 
 ---
 
@@ -38,8 +36,6 @@ HTML dashboard**.
 
 ```
 .
-├── specs/
-│   └── serverest-test-plan.md      # 🎭 planner output: the test plan
 ├── src/
 │   ├── pages/                      # Page Objects: Base, Login, Register, AdminHome, Product
 │   ├── selectors/                  # one selector map per screen (data-testids in one place)
@@ -55,11 +51,7 @@ HTML dashboard**.
 │       ├── login.e2e.spec.js
 │       └── product.e2e.spec.js
 ├── reporters/                      # custom dashboard reporter + HTML template
-├── .mcp.json                       # Playwright MCP server used by the agents
 └── playwright.config.js
-
-# .claude/agents/ (planner/generator/healer) is generated locally and gitignored;
-# regenerate it with: npx playwright init-agents --loop=claude
 ```
 
 ---

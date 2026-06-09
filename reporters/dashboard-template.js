@@ -92,7 +92,7 @@ export function renderDashboard(summary, results) {
 <body>
 <div class="wrap">
   <header>
-    <h1>🎭 ServeRest QA Dashboard</h1>
+    <h1>ServeRest QA Dashboard</h1>
     <span class="badge ${overallOk ? 'pass' : 'failbadge'}">${overallOk ? '● ALL PASSING' : '● FAILURES DETECTED'}</span>
   </header>
   <p class="subtitle">Playwright E2E + API suite · generated ${new Date(summary.generatedAt).toLocaleString()} · wall clock ${fmtMs(summary.wallClock)}</p>
@@ -142,7 +142,7 @@ export function renderDashboard(summary, results) {
   </div>
 
   <footer>
-    QA 5X Technical Challenge · Built with Playwright (planner → generator → healer agents).
+    QA 5X Technical Challenge · Built with Playwright.
     Raw report: <a href="../playwright-report/index.html">Playwright HTML report</a>
   </footer>
 </div>
