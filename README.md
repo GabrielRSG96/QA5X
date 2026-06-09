@@ -18,7 +18,7 @@ HTML dashboard**.
 |---|---|
 | **Code quality** | Small, single-responsibility modules; JSDoc types; no magic strings in specs. |
 | **Best practices** | Web-first assertions, auto-waiting, parallel execution, retries on CI, traces/screenshots/video on failure, independent self-cleaning data. |
-| **Design patterns** | **Page Objects** (`src/pages`), an **API client** object (`src/api`), **custom fixtures** (`src/fixtures`), and **data builders** (`src/utils`). |
+| **Design patterns** | **Page Objects** (`src/pages`) backed by dedicated **selector maps** (`src/selectors`), an **API client** object and **data builders** (`src/helpers`), and **custom fixtures** (`src/fixtures`). |
 | **Assertions** | Status code **and** response-body contract on the API side; durable UI outcomes (URL + visible element) on the E2E side. |
 | **Scenario writing** | Scenarios were first explored & documented by the planner agent in [`specs/serverest-test-plan.md`](specs/serverest-test-plan.md), then implemented 1:1. |
 | **Commit quality** | Atomic, conventional commits — one concern per commit (see `git log`). |
@@ -41,10 +41,10 @@ HTML dashboard**.
 ├── specs/
 │   └── serverest-test-plan.md      # 🎭 planner output: the test plan
 ├── src/
-│   ├── api/ServerestClient.js      # API "page object" (endpoints in one place)
-│   ├── pages/                      # Page Objects: Login, Register, AdminHome, Product
-│   ├── fixtures/test-fixtures.js   # custom fixtures: api client, admin account, POMs
-│   └── utils/data.js               # faker-based data builders
+│   ├── pages/                      # Page Objects: Base, Login, Register, AdminHome, Product
+│   ├── selectors/                  # one selector map per screen (data-testids in one place)
+│   ├── helpers/                    # ServerestClient (API), data builders, text utils
+│   └── fixtures/test-fixtures.js   # custom fixtures: api client, admin account, POMs
 ├── tests/
 │   ├── api/                        # API scenarios  → project "api"
 │   │   ├── usuarios.api.spec.js
@@ -116,26 +116,6 @@ All tests are **independent and parallel-safe**: each builds its own unique data
 
 ---
 
-## The Playwright Agents workflow 🎭
-
-This suite was produced using Playwright's agentic loop, scaffolded with:
-
-```bash
-npx playwright init-agents --loop=claude
-```
-
-which generated the three agents under `.claude/agents/` and an MCP server config (`.mcp.json`):
-
-- **🎭 planner** — explored the live app via the Playwright MCP browser and wrote the
-  test plan in [`specs/serverest-test-plan.md`](specs/serverest-test-plan.md), capturing
-  real `data-testid` selectors and expected outcomes.
-- **🎭 generator** — turned that plan into the Page Objects, fixtures and spec files.
-- **🎭 healer** — ran the suite and fixed failures (e.g. the product success toast is
-  transient, so the assertion was moved to the durable redirect + listed row;
-  and a server message string was corrected to match the live API).
-
----
-
 ## Custom dashboard
 
 `reporters/dashboard-reporter.js` is a custom Playwright reporter. After each run it
@@ -147,7 +127,3 @@ SVG charts, no CDN, no server) plus a machine-readable `summary.json`. It shows:
 - The **slowest tests** and a **filterable** results table with inline failure logs
 
 ---
-
-## License
-
-MIT

@@ -1,9 +1,5 @@
 import { test, expect } from '../../src/fixtures/test-fixtures.js';
 
-/**
- * E2E-2 — Authentication happy path + negative path.
- * The admin account is provisioned via the API fixture to keep the test focused.
- */
 test.describe('E2E · Login', () => {
   test('an existing admin can log in successfully', async ({ loginPage, adminHome, page, adminAccount }) => {
     await loginPage.open();

@@ -1,20 +1,19 @@
 import { BasePage } from './BasePage.js';
+import { loginSelectors } from '../selectors/login.selectors.js';
 
-/** Page Object for `/login`. */
 export class LoginPage extends BasePage {
   constructor(page) {
     super(page);
-    this.email = this.byTestId('email');
-    this.password = this.byTestId('senha');
-    this.submit = this.byTestId('entrar');
-    this.registerLink = this.byTestId('cadastrar');
+    this.email = this.byTestId(loginSelectors.email);
+    this.password = this.byTestId(loginSelectors.password);
+    this.submit = this.byTestId(loginSelectors.submit);
+    this.registerLink = this.byTestId(loginSelectors.registerLink);
   }
 
   async open() {
     await this.goto('/login');
   }
 
-  /** @param {string} email @param {string} password */
   async login(email, password) {
     await this.email.fill(email);
     await this.password.fill(password);

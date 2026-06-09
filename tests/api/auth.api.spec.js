@@ -1,9 +1,6 @@
 import { test, expect } from '../../src/fixtures/test-fixtures.js';
-import { buildUser } from '../../src/utils/data.js';
+import { buildUser } from '../../src/helpers/data.js';
 
-/**
- * API-2 — Authentication (`/login`).
- */
 test.describe('API · Authentication', () => {
   test('issues a bearer token for valid credentials', async ({ api }) => {
     const user = buildUser();

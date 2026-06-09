@@ -1,13 +1,9 @@
 import { test, expect } from '../../src/fixtures/test-fixtures.js';
-import { buildProduct } from '../../src/utils/data.js';
+import { buildProduct } from '../../src/helpers/data.js';
 
-/**
- * API-3 / API-4 — Products (`/produtos`).
- * Products are admin-protected: writes require a valid bearer token.
- */
 test.describe('API · Produtos', () => {
   test('blocks product creation without an auth token (401)', async ({ api }) => {
-    const res = await api.createProduct(buildProduct()); // no token
+    const res = await api.createProduct(buildProduct());
     expect(res.status()).toBe(401);
     expect((await res.json()).message).toContain('Token de acesso ausente');
   });
