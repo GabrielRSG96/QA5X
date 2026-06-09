@@ -1,18 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/**
- * Playwright configuration for the ServeRest QA suite.
- *
- * Two logical test areas live under `tests/`:
- *   - tests/e2e  → Frontend end-to-end flows (https://front.serverest.dev)
- *   - tests/api  → API scenarios (https://serverest.dev)
- *
- * Reporters:
- *   - list                       → human-friendly console output
- *   - html (default Playwright)  → kept for deep trace/debugging
- *   - ./reporters/dashboard-reporter.js → custom personalized dashboard
- *   - json                       → raw data consumed by the dashboard
- */
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,

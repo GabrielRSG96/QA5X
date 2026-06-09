@@ -1,23 +1,10 @@
-// @ts-check
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderDashboard } from './dashboard-template.js';
 
-/**
- * Custom Playwright reporter that produces a personalized, self-contained
- * HTML dashboard summarizing the QA run.
- *
- * It captures per-test outcomes, durations, suite/project breakdown and
- * failure details, then renders a single static `index.html` (no external
- * assets, no server required) under the configured output directory.
- *
- * @implements {import('@playwright/test/reporter').Reporter}
- */
 class DashboardReporter {
-  /** @param {{ outputDir?: string }} options */
   constructor(options = {}) {
     this.outputDir = options.outputDir || 'reports/dashboard';
-    /** @type {Array<any>} */
     this.results = [];
     this.startedAt = Date.now();
   }
@@ -28,16 +15,11 @@ class DashboardReporter {
     this.config = config;
   }
 
-  /**
-   * @param {import('@playwright/test/reporter').TestCase} test
-   * @param {import('@playwright/test/reporter').TestResult} result
-   */
   onTestEnd(test, result) {
     const projectName = test.parent.project()?.name || 'unknown';
-    // titlePath: [ '', project, file, describe..., test ]
     const titlePath = test.titlePath();
     const file = path.basename(test.location.file);
-    const suiteTitles = titlePath.slice(3, -1); // describe blocks only
+    const suiteTitles = titlePath.slice(3, -1);
 
     this.results.push({
       title: test.title,
@@ -46,7 +28,7 @@ class DashboardReporter {
       file,
       project: projectName,
       area: projectName === 'api' ? 'API' : 'E2E',
-      status: result.status, // passed | failed | timedOut | skipped | interrupted
+      status: result.status,
       ok: result.status === 'passed',
       duration: result.duration,
       retry: result.retry,
@@ -58,7 +40,6 @@ class DashboardReporter {
     });
   }
 
-  /** @param {import('@playwright/test/reporter').FullResult} result */
   async onEnd(result) {
     const wallClock = Date.now() - this.startedAt;
     const summary = this.buildSummary(result, wallClock);
@@ -67,14 +48,12 @@ class DashboardReporter {
     fs.mkdirSync(this.outputDir, { recursive: true });
     const htmlPath = path.join(this.outputDir, 'index.html');
     fs.writeFileSync(htmlPath, html, 'utf8');
-    // Also persist the machine-readable summary alongside the dashboard.
     fs.writeFileSync(
       path.join(this.outputDir, 'summary.json'),
       JSON.stringify({ summary, results: this.results }, null, 2),
       'utf8'
     );
 
-    // eslint-disable-next-line no-console
     console.log(`\n📊 Custom dashboard written to ${path.resolve(htmlPath)}\n`);
   }
 
@@ -97,7 +76,7 @@ class DashboardReporter {
     const durations = this.results.map((r) => r.duration).sort((a, b) => a - b);
 
     return {
-      status: result.status, // passed | failed | timedout | interrupted
+      status: result.status,
       total,
       passed,
       failed,
@@ -118,8 +97,7 @@ class DashboardReporter {
 }
 
 function stripAnsi(str) {
-  // eslint-disable-next-line no-control-regex
-  return String(str).replace(/\[[0-9;]*m/g, '');
+  return String(str).replace(/\[[0-9;]*m/g, '');
 }
 
 export default DashboardReporter;

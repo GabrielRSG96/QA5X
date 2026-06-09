@@ -1,13 +1,3 @@
-// @ts-check
-/**
- * Renders the personalized QA dashboard as a single self-contained HTML string.
- * No external assets / CDNs — everything (styles, SVG charts, interactivity)
- * is inlined so the file can be opened directly or published as a static page.
- *
- * @param {any} summary
- * @param {Array<any>} results
- * @returns {string}
- */
 export function renderDashboard(summary, results) {
   const fmtMs = (ms) => (ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${Math.round(ms)}ms`);
   const overallOk = summary.failed === 0;
