@@ -30,7 +30,7 @@ HTML dashboard**.
 - [Playwright Test](https://playwright.dev) `@playwright/test`
 - [@faker-js/faker](https://fakerjs.dev) for unique, realistic test data
 - A **custom Playwright reporter** that renders a personalized dashboard
-- **Playwright Agents** (`.claude/agents/`) — planner, generator and healer
+- **Playwright Agents** — planner, generator and healer (scaffolded locally, see below)
 
 ---
 
@@ -55,9 +55,11 @@ HTML dashboard**.
 │       ├── login.e2e.spec.js
 │       └── product.e2e.spec.js
 ├── reporters/                      # custom dashboard reporter + HTML template
-├── .claude/agents/                 # Playwright planner / generator / healer agents
 ├── .mcp.json                       # Playwright MCP server used by the agents
 └── playwright.config.js
+
+# .claude/agents/ (planner/generator/healer) is generated locally and gitignored;
+# regenerate it with: npx playwright init-agents --loop=claude
 ```
 
 ---
